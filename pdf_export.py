@@ -8,8 +8,7 @@ Enforces character encoding safety to prevent crashes with Hindi/Unicode content
 import logging
 from datetime import datetime
 from typing import List, Dict, Any
-# pyrefly: ignore [missing-import]
-from fpdf import FPDF
+from fpdf import FPDF  # type: ignore[import-not-found]
 import config
 
 logger = logging.getLogger(__name__)
@@ -102,10 +101,22 @@ def export_chat_to_pdf(chat_title: str, messages: List[Dict[str, Any]]) -> bytes
     
     # 2. Render each message
     for msg in messages:
-        role = msg.get("role", "user")
-        content = msg.get("content", "")
-        timestamp = msg.get("timestamp", "")
-        
+        # Handle different message formats safely
+        if isinstance(msg, dict):
+            role = msg.get("role", "user")
+            content = msg.get("content", "")
+            timestamp = msg.get("timestamp", "")
+
+        elif isinstance(msg, str):
+            role = "user"
+            content = msg
+            timestamp = ""
+
+        else:
+            role = getattr(msg, "role", "user")
+            content = getattr(msg, "content", str(msg))
+            timestamp = getattr(msg, "timestamp", "")
+
         # Format Timestamp label
         time_label = ""
         if timestamp:
@@ -115,35 +126,36 @@ def export_chat_to_pdf(chat_title: str, messages: List[Dict[str, Any]]) -> bytes
                 time_label = dt.strftime(" [%H:%M]")
             except Exception:
                 time_label = f" [{timestamp}]"
-                
+
         cleaned_content = clean_text_for_latin_pdf(content)
-        
+
         # User block style
         if role == "user":
             pdf.set_fill_color(240, 244, 248) # Very light blue-grey
             pdf.set_text_color(50, 50, 50)
-            
+
             pdf.set_font("helvetica", "B", 10)
             pdf.cell(0, 6, f"Patient Inquiry{time_label}", ln=1, fill=True)
-            
+
             pdf.set_font("helvetica", "", 10)
             pdf.multi_cell(0, 5, cleaned_content, fill=True)
             pdf.ln(4)
-            
+
         # Assistant block style
         else:
             pdf.set_fill_color(255, 255, 255)
             pdf.set_text_color(33, 37, 41)
-            
+
             pdf.set_font("helvetica", "B", 10)
             pdf.cell(0, 6, f"MedAssist AI Advice{time_label}", ln=1)
-            
+
             pdf.set_font("helvetica", "", 10)
             pdf.multi_cell(0, 5, cleaned_content)
             pdf.ln(4)
-            
-    # Output PDF as raw bytes string
-    return bytes(pdf.output())
+
+    # Output PDF as raw bytes
+    # Use dest='S' to return as string, then encode to latin-1 for binary
+    return pdf.output(dest='S').encode('latin-1')
 
 
 def export_chat_to_txt(chat_title: str, messages: List[Dict[str, Any]]) -> str:

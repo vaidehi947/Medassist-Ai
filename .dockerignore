@@ -1,0 +1,15 @@
+venv/
+.env
+.git/
+.gitignore
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.db
+database/medassist.db
+database/vectors/
+uploads/*
+.gemini/
+.idea/
+.vscode/

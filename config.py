@@ -39,8 +39,8 @@ SESSION_SECRET = os.environ.get("SESSION_SECRET", "default-medassist-secret-key-
 # Supported AI Models
 SUPPORTED_MODELS = {
     "Gemini": [
-        "gemini-1.5-flash",
-        "gemini-1.5-pro",
+        "gemini-2.5-flash",
+        "gemini-2.5-pro",
     ],
     "OpenAI": [
         "gpt-4o-mini",
@@ -50,7 +50,7 @@ SUPPORTED_MODELS = {
 
 # Default Model Selection
 DEFAULT_PROVIDER = "Gemini" if GEMINI_API_KEY else ("OpenAI" if OPENAI_API_KEY else "Gemini")
-DEFAULT_MODEL = SUPPORTED_MODELS[DEFAULT_PROVIDER][0] if DEFAULT_PROVIDER in SUPPORTED_MODELS else "gemini-1.5-flash"
+DEFAULT_MODEL = SUPPORTED_MODELS[DEFAULT_PROVIDER][0] if DEFAULT_PROVIDER in SUPPORTED_MODELS else "gemini-2.5-flash"
 
 # Model Defaults
 DEFAULT_TEMPERATURE = 0.3

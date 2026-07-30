@@ -155,7 +155,7 @@ def export_chat_to_pdf(chat_title: str, messages: List[Dict[str, Any]]) -> bytes
 
     # Output PDF as raw bytes
     # Use dest='S' to return as string, then encode to latin-1 for binary
-    return pdf.output(dest='S').encode('latin-1')
+    return bytes(pdf.output(dest="s"))
 
 
 def export_chat_to_txt(chat_title: str, messages: List[Dict[str, Any]]) -> str:

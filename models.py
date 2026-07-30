@@ -118,7 +118,7 @@ class LLMService:
             
             # Map model name if empty
             if not model_name or "gemini" not in model_name:
-                model_name = "gemini-1.5-flash"
+                model_name = "gemini-2.5-flash"
                 
             model = genai.GenerativeModel(
                 model_name=model_name,

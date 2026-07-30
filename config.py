@@ -26,8 +26,20 @@ for directory in [DATABASE_DIR, UPLOADS_DIR, ASSETS_DIR, TEMPLATES_DIR]:
 DB_PATH = os.environ.get("DATABASE_PATH", str(DATABASE_DIR / "medassist.db"))
 
 # LLM Configuration
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+import streamlit as st
+
+try:
+    GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+
+try:
+    OPENAI_API_KEY = st.secrets["OPENAI_API_KEY"]
+except Exception:
+    OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+
+print("Gemini Loaded:", bool(GEMINI_API_KEY))
+print("Gemini Length:", len(GEMINI_API_KEY))
 
 # Default Admin Configuration
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
